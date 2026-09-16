@@ -54,18 +54,18 @@ pub async fn criar_produto(
 ) -> Result<(StatusCode, Json<RespostaApi>), (StatusCode, String)> {
     let imagem_nome = payload.imagem.and_then(|img| img.nome);
 
-    let resultado = sqlx::query!(
+    let resultado = sqlx::query(
         r#"
         INSERT INTO produtos (nome, descricao, valor, estoque, telefone, imagem_nome)
         VALUES (?, ?, ?, ?, ?, ?)
         "#,
-        payload.produto,
-        payload.descricao,
-        payload.valor,
-        payload.estoque,
-        payload.telefone,
-        imagem_nome
     )
+    .bind(&payload.produto)
+    .bind(&payload.descricao)
+    .bind(payload.valor)
+    .bind(payload.estoque)
+    .bind(&payload.telefone)
+    .bind(&imagem_nome)
     .execute(&pool)
     .await
     .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, format!("Erro no banco: {}", e)))?;
