@@ -52,6 +52,7 @@ pub async fn criar_produto(
     State(pool): State<Pool<Sqlite>>,
     Json(payload): Json<ProdutoPayload>,
 ) -> Result<(StatusCode, Json<RespostaApi>), (StatusCode, String)> {
+    println!("deu certo o post do js!");
     let imagem_nome = payload.imagem.and_then(|img| img.nome);
 
     let resultado = sqlx::query(
@@ -75,6 +76,7 @@ pub async fn criar_produto(
         Json(RespostaApi {
             mensagem: "Produto salvo com sucesso no SQLite!".to_string(),
             id: resultado.last_insert_rowid(),
+            println!("deu boa!");
         }),
     ))
 }

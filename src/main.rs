@@ -12,8 +12,6 @@ use tower_http::{
     services::ServeDir, // Mantido apenas uma importação de ServeDir
 };
 
-
-
 #[derive(Serialize)]
 struct RetornoVideos{
     id: i32,

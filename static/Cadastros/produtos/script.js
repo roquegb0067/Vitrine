@@ -53,6 +53,7 @@ async function enviarProduto(event) {
         if (!response.ok) {
             const erroTexto = await response.text();
             throw new Error(erroTexto || 'Erro ao processar requisição');
+            alert('deu erro nessa merda')
         }
 
         const data = await response.json();
@@ -63,7 +64,7 @@ async function enviarProduto(event) {
         document.getElementById('file-name').textContent = 'Nenhum arquivo escolhido';
 
     } catch (error) {
-        console.error('Erro ao salvar no banco:', error);
-        alert(`Erro ao salvar produto: ${error.message}`);
+        alert('Erro ao salvar no banco:', error);
+        alert(` caiu no catch Erro ao salvar produto: ${error.message}`);
     }
 }
