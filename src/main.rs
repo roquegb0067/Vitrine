@@ -1,6 +1,6 @@
 use axum::{routing::{get, post}, Json, Router};
 use serde::{Deserialize, Serialize};
-use std::env, net::SocketAddr;
+use std::{env, net::SocketAddr};
 use tower_http::services::ServeDir;
 use sqlx::sqlite::SqlitePool;
 use tower_http::{cors::{Any, CorsLayer}, services::ServeDir};
