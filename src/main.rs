@@ -98,6 +98,17 @@ async fn tratar_categorias(){
 }
 #[tokio::main]
 async fn main() {
+    let pool = SqlitePool::connect("sqlite://produtos.db?mode=rwc")
+        .await
+        .expect("Falha ao conectar no banco de dados SQLite");
+
+    // Inicializa a tabela através do módulo
+    db::inicializar_tabelas(&pool).await;
+
+    let cors = CorsLayer::new()
+        .allow_origin(Any)
+        .allow_methods(Any)
+        .allow_headers(Any);
     // Carrega as variáveis do arquivo .env
     dotenvy::dotenv().ok();
 
@@ -106,6 +117,9 @@ async fn main() {
         .route("/api/categorias", get(tratar_categorias))
         .route("/api/videoSearch", post(tratar_pesquisa_usuario))
         .nest_service("/", ServeDir::new("."));
+        .route("/api/produtos", post(db::criar_produto))
+         .layer(cors)
+        .with_state(pool);
         
     println!("Servidor rodando em http://127.0.0.1:3000");
 
@@ -113,6 +127,6 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
         .await
         .unwrap();
-
+    let addr = SocketAddr::from(([127, 0, 0, 1], 4000));
     axum::serve(listener, app).await.unwrap();
 }
