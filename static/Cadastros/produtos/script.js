@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Exemplo de como enviar esse JSON para o backend via API:
         
         // Substitua o trecho final do evento submit por:
-        fetch('http://127.0.0.1:3000/api/produtos', {
+        fetch('http://127.0.0.1:4000/api/produtos', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

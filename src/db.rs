@@ -75,7 +75,7 @@ async fn main() {
         .with_state(pool);
 
     // 5. Inicia o servidor na porta 3000
-    let addr = SocketAddr::from(([127, 0, 0, 1], 3000));
+    let addr = SocketAddr::from(([127, 0, 0, 1], 4000));
     println!("Servidor rodando em http://{}", addr);
 
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
