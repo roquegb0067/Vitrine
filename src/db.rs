@@ -76,7 +76,6 @@ pub async fn criar_produto(
         Json(RespostaApi {
             mensagem: "Produto salvo com sucesso no SQLite!".to_string(),
             id: resultado.last_insert_rowid(),
-            println!("deu boa!");
         }),
     ))
 }
