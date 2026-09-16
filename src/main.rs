@@ -105,7 +105,7 @@ async fn main() {
     let app = Router::new()
         .route("/api/categorias", get(tratar_categorias))
         .route("/api/videoSearch", post(tratar_pesquisa_usuario))
-        .nest_service("/static/videos/index.html", ServeDir::new("."));
+        .fallback_service(ServeDir::new("static"))
         
     println!("Servidor rodando em http://127.0.0.1:3000");
 
