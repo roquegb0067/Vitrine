@@ -4,19 +4,20 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-reqwest = { version = "0.11", features = ["json"] }
-
-# Framework web assíncrono
+# Framework web e runtime
 axum = "0.7"
-
-# Executável assíncrono (runtime)
 tokio = { version = "1.0", features = ["full"] }
 
-# Para ler e enviar JSON (a feature "derive" é obrigatória)
+# HTTP Client
+reqwest = { version = "0.11", features = ["json"] }
+
+# Banco de Dados (Substituído rusqlite por sqlx)
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "sqlite"] }
+
+# Serialização
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
-tower-http = { version = "0.5", features = ["fs"] }
+# Middlewares e utilitários
+tower-http = { version = "0.5", features = ["fs", "cors"] }
 dotenvy = "0.15"
-
-rusqlite = { version = "0.31", features = ["bundled"] }

@@ -1,7 +1,11 @@
 use axum::{routing::{get, post}, Json, Router};
 use serde::{Deserialize, Serialize};
-use std::env;
+use std::env, net::SocketAddr;
 use tower_http::services::ServeDir;
+use sqlx::sqlite::SqlitePool;
+use tower_http::{cors::{Any, CorsLayer}, services::ServeDir};
+
+
 #[derive(Serialize)]
 struct RetornoVideos{
     id: i32,
@@ -98,35 +102,35 @@ async fn tratar_categorias(){
 }
 #[tokio::main]
 async fn main() {
+    // Carrega as variáveis do arquivo .env antes de conectar ao BD
+    dotenvy::dotenv().ok();
+
     let pool = SqlitePool::connect("sqlite://produtos.db?mode=rwc")
         .await
         .expect("Falha ao conectar no banco de dados SQLite");
 
-    // Inicializa a tabela através do módulo
+    // Inicializa a tabela através do módulo db
     db::inicializar_tabelas(&pool).await;
 
     let cors = CorsLayer::new()
         .allow_origin(Any)
         .allow_methods(Any)
         .allow_headers(Any);
-    // Carrega as variáveis do arquivo .env
-    dotenvy::dotenv().ok();
 
-    // Monta a aplicação com as rotas e arquivos estáticos
+    // Monta a aplicação com as rotas e arquivos estáticos (sem o ponto e vírgula no meio)
     let app = Router::new()
         .route("/api/categorias", get(tratar_categorias))
         .route("/api/videoSearch", post(tratar_pesquisa_usuario))
-        .nest_service("/", ServeDir::new("."));
         .route("/api/produtos", post(db::criar_produto))
-         .layer(cors)
+        .nest_service("/", ServeDir::new("."))
+        .layer(cors)
         .with_state(pool);
-        
+
     println!("Servidor rodando em http://127.0.0.1:3000");
 
-    // Inicia o servidor escutando na porta 3000
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
         .await
         .unwrap();
-    let addr = SocketAddr::from(([127, 0, 0, 1], 4000));
+
     axum::serve(listener, app).await.unwrap();
 }
