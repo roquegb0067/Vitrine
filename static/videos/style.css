@@ -7,7 +7,7 @@ body {
   display: flex;
   align-items: center;
   background: #121214;
-  border: 1px solid #29292e;
+  border: 1px solid #FF6500; /*#29292E;*/
   border-radius: 25px;
   padding: 5px 10px 5px 18px;
   max-width: 400px;
@@ -20,14 +20,14 @@ body {
   background: transparent;
   border: none;
   outline: none;
-  color: #e1e1e6;
+  color: #FF6500 /*#e1e1e6*/;
   font-size: 14px;
 }
 
 .search-btn {
   background: #202024;
   border: none;
-  color: #a8a8b3;
+  color: #FF6500 /*#a8a8b3*/;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -40,7 +40,7 @@ body {
 
 .search-btn:hover {
   background: #29292e;
-  color: #fff;
+  color: #FF6500;
 }
 
 .video-card {
@@ -109,7 +109,7 @@ body {
   width: 80px;
   background: transparent;
   border: 1px solid white;
-  box-shadow: 1px 20px 100px 15px #0015FF;
+  box-shadow: 1px 20px 100px 15px blue;
   border-radius: 15px;
   color: white;
 }
@@ -144,7 +144,7 @@ body {
   width: 80px;
   color: white;
   background: black;
-  box-shadow: 1px 20px 100px 15px #0015FF;
+  box-shadow: 1px 20px 100px 15px orange;
   border: 1px solid white;
   border-radius: 15px;
   margin-bottom: 20px;

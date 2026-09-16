@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #000000;
+  color: #ff9900;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Top Navigation Buttons */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.btn-nav {
+  background: transparent;
+  border: 1px solid #ff9900;
+  color: #ff9900;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Form Controls */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input-group {
+  width: 100%;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="tel"],
+textarea,
+.file-input-wrapper {
+  width: 100%;
+  background-color: #000000;
+  border: 1px solid #ff9900;
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 14px 16px;
+  font-size: 15px;
+  outline: none;
+}
+
+/* Placeholder styling */
+input::placeholder,
+textarea::placeholder {
+  color: #888888;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Custom File Input */
+.file-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.custom-file-btn {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.file-name {
+  color: #ff9900;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Submit Button */
+.btn-submit {
+  background: transparent;
+  border: 1px solid #ff9900;
+  color: #ff9900;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: rgba(255, 153, 0, 0.1);
+}
