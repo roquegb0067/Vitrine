@@ -1,86 +1,69 @@
+// Atualiza o texto do nome do arquivo selecionado
 function updateFileName(input) {
-    const fileName = document.getElementById('file-name');
+    const fileNameSpan = document.getElementById('file-name');
     if (input.files && input.files.length > 0) {
-        fileName.textContent = input.files[0].name;
+        fileNameSpan.textContent = input.files[0].name;
     } else {
-        fileName.textContent = 'Nenhum arquivo escolhido';
+        fileNameSpan.textContent = 'Nenhum arquivo escolhido';
     }
 }
-document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('form-cadastro');
+
+// Função chamada pelo 'onclick' do botão no HTML
+async function enviarProduto(event) {
+    // Evita o recarregamento padrão do formulário se for um botão dentro de <form>
+    if (event) event.preventDefault();
+
     const fileInput = document.getElementById('file-upload');
-    const fileNameSpan = document.getElementById('file-name');
-    
-    // Atualiza o nome do arquivo selecionado na tela
-    fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files.length > 0) {
-            fileNameSpan.textContent = e.target.files[0].name;
-        } else {
-            fileNameSpan.textContent = 'Nenhum arquivo escolhido';
-        }
-    });
-    
-    // Captura o envio do formulário e converte os dados para JSON
-    form.addEventListener('submit', (e) => {
-        e.preventDefault(); // Impede o recarregamento da página
-        
-        // Captura os valores dos campos
-        const produto = document.getElementById('produto').value;
-        const descricao = document.getElementById('descricao').value;
-        const valor = parseFloat(document.getElementById('valor').value.replace(',', '.')) || 0;
-        const estoque = parseInt(document.getElementById('estoque').value, 10) || 0;
-        const telefone = document.getElementById('telefone').value;
-        
-        // Trata as informações do arquivo de imagem
-        let imagemInfo = null;
-        if (fileInput.files.length > 0) {
-            const file = fileInput.files[0];
-            imagemInfo = {
-                nome: file.name,
-                tamanhoBytes: file.size,
-                tipo: file.type
-            };
-        }
-        
-        // Cria o objeto JavaScript com todos os dados
-        const dadosFormulario = {
-            produto: produto,
-            descricao: descricao,
-            valor: valor,
-            estoque: estoque,
-            telefone: telefone,
-            imagem: imagemInfo
+    const produto = document.getElementById('produto').value;
+    const descricao = document.getElementById('descricao').value;
+    const valor = parseFloat(document.getElementById('valor').value.replace(',', '.')) || 0;
+    const estoque = parseInt(document.getElementById('estoque').value, 10) || 0;
+    const telefone = document.getElementById('telefone').value;
+
+    // Trata as informações da imagem
+    let imagemInfo = null;
+    if (fileInput && fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        imagemInfo = {
+            nome: file.name,
+            tamanhoBytes: file.size,
+            tipo: file.type
         };
-        
-        // Converte o objeto para string JSON
-        const jsonDados = JSON.stringify(dadosFormulario, null, 2);
-        
-        // Exibe o JSON no console
-        console.log("JSON de saída:", jsonDados);
-        
-        alert("Dados salvos e convertidos para JSON! Abra o console do navegador (F12) para visualizar.");
-        
-        // Exemplo de como enviar esse JSON para o backend via API:
-        
-        // Substitua o trecho final do evento submit por:
-        fetch('/api/produtos', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: jsonDados
-            })
-            .then(async (response) => {
-                if (!response.ok) throw new Error(await response.text());
-                return response.json();
-            })
-            .then(data => {
-                alert(`${data.mensagem} ID registrado: ${data.id}`);
-            })
-            .catch(error => {
-                console.error('Erro ao salvar no banco:', error);
-                alert('Erro ao salvar o produto!');
-            });
-        
-    });
-});
+    }
+
+    // Estrutura o objeto exato esperado pelo ProdutoPayload da API Rust
+    const dadosFormulario = {
+        produto: produto,
+        descricao: descricao || null,
+        valor: valor,
+        estoque: estoque,
+        telefone: telefone || null,
+        imagem: imagemInfo
+    };
+
+    try {
+        const response = await fetch('/api/produtos', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dadosFormulario)
+        });
+
+        if (!response.ok) {
+            const erroTexto = await response.text();
+            throw new Error(erroTexto || 'Erro ao processar requisição');
+        }
+
+        const data = await response.json();
+        alert(`${data.mensagem} ID registrado: ${data.id}`);
+
+        // Opcional: Limpa o formulário após o sucesso
+        document.getElementById('form-cadastro')?.reset();
+        document.getElementById('file-name').textContent = 'Nenhum arquivo escolhido';
+
+    } catch (error) {
+        console.error('Erro ao salvar no banco:', error);
+        alert(`Erro ao salvar produto: ${error.message}`);
+    }
+}
