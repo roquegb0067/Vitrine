@@ -1,9 +1,17 @@
-use axum::{routing::{get, post}, Json, Router};
+mod db; // Declara o arquivo db.rs como módulo
+
+use axum::{
+    routing::{get, post},
+    Json, Router,
+};
 use serde::{Deserialize, Serialize};
-use std::{env, net::SocketAddr};
-use tower_http::services::ServeDir;
 use sqlx::sqlite::SqlitePool;
-use tower_http::{cors::{Any, CorsLayer}, services::ServeDir};
+use std::env; // Removido SocketAddr que não estava sendo usado
+use tower_http::{
+    cors::{Any, CorsLayer},
+    services::ServeDir, // Mantido apenas uma importação de ServeDir
+};
+
 
 
 #[derive(Serialize)]
