@@ -118,7 +118,7 @@ function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail
   
   // Mensagem pré-formatada para o WhatsApp
   const mensagem = encodeURIComponent(`Olá! Tenho interesse no produto: ${nome} (R$ ${valor}).`);
-  const linkWhatsapp = `https://wa.me/${telefoneLimpo}?text=${mensagem}`;
+  const linkWhatsapp = `https://wa.me/+55${telefoneLimpo}?text=${mensagem}`;
 
   // Injeta o conteúdo com imagem e botão fixo na parte inferior
   containerPlayer.innerHTML = `
@@ -144,7 +144,7 @@ function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail
       <!-- Botão do WhatsApp Preso no Rodapé -->
       <div class="rodape-whatsapp-fixo" style="position: sticky; bottom: 0; left: 0; right: 0; background: #fff; padding: 12px 0; border-top: 1px solid #eee;">
         <a 
-          href="+55${linkWhatsapp}" 
+          href="${linkWhatsapp}" 
           target="_blank" 
           rel="noopener noreferrer"
           style="display: block; width: 100%; text-align: center; background-color: #25D366; color: white; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 1rem; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"
