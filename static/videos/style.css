@@ -274,7 +274,7 @@ hr {
 button svg{
   color: #FF6500;
 }
-button{
+.search-box button{
   background: #202024;
   border: none;
   height: 36px;
