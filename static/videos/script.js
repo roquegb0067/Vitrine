@@ -72,15 +72,10 @@ function montar_cards(
     criado_em
 ) {
   
-  // 1. Defina a URL base onde suas imagens ficam salvas no servidor Backend
-  const caminhoBackend = "https://seuservidor.com/uploads/"; 
+  const caminhoBackend = "/static/imagens"; 
   
-  // 2. Garanta uma imagem padrão (fallback) caso o item não tenha imagem cadastrada
-  /*const urlThumbnail = imagem_nome 
-    ? `${caminhoBackend}${imagem_nome}` 
-    : "https://via.placeholder.com/300x180?text=Sem+Imagem";*/
-    
-    const urlThumbnail = '/static/uploads/meme1.jpg'
+  const urlThumbnail = imagem_nome 
+    ? `${caminhoBackend}${imagem_nome}`;
 
   let card_video = `
   
