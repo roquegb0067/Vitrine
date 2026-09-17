@@ -23,10 +23,9 @@ async function PesquisaYouTube() {
     console.log(produtos);
     
     
-    const produtos =
+    /*const produtos =
       await resposta.json();
     
-    /*
     container_videos.innerHTML = "";
     
     
