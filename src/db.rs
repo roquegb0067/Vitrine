@@ -4,8 +4,7 @@ use axum::{
     Json,
 };
 use serde::{Deserialize, Serialize};
-use sqlx::{sqlite::SqlitePool, Pool, Sqlite};
-use rusqlite::{Connection, Result};
+use sqlx::{sqlite::SqlitePool, FromRow, Pool, Sqlite};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct ImagemInfo {
@@ -25,15 +24,15 @@ pub struct ProdutoPayload {
     pub imagem: Option<ImagemInfo>,
 }
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Serialize, Deserialize, Debug, FromRow)]
 pub struct Produto {
     pub id: i32,
     pub nome: String,
-    pub descricao: String,
+    pub descricao: Option<String>,
     pub valor: f64,
     pub estoque: i32,
-    pub telefone: String,
-    pub imagem_nome: String,
+    pub telefone: Option<String>,
+    pub imagem_nome: Option<String>,
     pub criado_em: Option<String>,
 }
 #[derive(Serialize)]
