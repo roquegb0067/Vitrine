@@ -67,14 +67,6 @@ body {
   letter-spacing: 0.5px;
 }
 
-.more-options {
-  background: transparent;
-  border: none;
-  color: #8d8d99;
-  font-size: 18px;
-  cursor: pointer;
-}
-
 .thumb-img {
   width: 95%;
   height: auto;
@@ -285,7 +277,7 @@ hr {
 .price{
   color: red;
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 300;
   margin-top: 10px;
   background: #39051C;
   border-radius: 5px;
