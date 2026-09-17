@@ -20,12 +20,10 @@ async function PesquisaYouTube() {
   try {
     
     const resposta = await fetch("/api/produtos");
-    console.log(produtos);
-    
-    
-    /*const produtos =
+    const produtos =
       await resposta.json();
-    
+      console.log(produtos);
+    /*
     container_videos.innerHTML = "";
     
     
