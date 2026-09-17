@@ -19,7 +19,19 @@ pub struct ProdutoPayload {
     pub telefone: Option<String>,
     pub imagem: Option<ImagemInfo>,
 }
+use serde::{Deserialize, Serialize};
 
+#[derive(Serialize, Deserialize, Debug)]
+pub struct Produto {
+    pub id: i32,
+    pub nome: String,
+    pub descricao: String,
+    pub valor: f64,
+    pub estoque: i32,
+    pub telefone: String,
+    pub imagem_nome: String,
+    pub criado_em: Option<String>,
+}
 #[derive(Serialize)]
 pub struct RespostaApi {
     pub mensagem: String,
@@ -78,4 +90,27 @@ pub async fn criar_produto(
             id: resultado.last_insert_rowid(),
         }),
     ))
+}
+pub fn buscar_produtos() -> Result<Vec<Produto>, rusqlite::Error> {
+    let conn = rusqlite::Connection::open("produtos.db")?;
+
+    let mut stmt = conn.prepare(
+        "SELECT id, nome, descricao, valor, estoque, telefone, imagem_nome, criado_em
+         FROM produtos"
+    )?;
+
+    let produtos = stmt.query_map([], |row| {
+        Ok(Produto {
+            id: row.get(0)?,
+            nome: row.get(1)?,
+            descricao: row.get(2)?,
+            valor: row.get(3)?,
+            estoque: row.get(4)?,
+            telefone: row.get(5)?,
+            imagem_nome: row.get(6)?,
+            criado_em: row.get(7)?,
+        })
+    })?;
+
+    produtos.collect()
 }

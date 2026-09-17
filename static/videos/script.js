@@ -19,37 +19,18 @@ async function PesquisaYouTube() {
   
   try {
     
-    const resposta = await fetch(
-      '/api/videoSearch',
-      {
-        method: 'POST',
-        
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        
-        body: JSON.stringify(dados)
-      }
-    );
+    const resposta = await fetch("/api/produtos");
+    console.log(produtos);
     
     
-    if (!resposta.ok) {
-      
-      throw new Error(
-        `Erro na requisição: ${resposta.status}`
-      );
-      
-    }
-    
-    
-    const listaDeVideos =
+    const produtos =
       await resposta.json();
     
     
     container_videos.innerHTML = "";
     
     
-    listaDeVideos.forEach(video => {
+    produtos.forEach(video => {
       
       const {
         classe_video,

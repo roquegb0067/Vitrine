@@ -1,5 +1,4 @@
-mod db; // Declara o arquivo db.rs como módulo
-
+mod db;
 use axum::{
     routing::{get, post},
     Json, Router,
@@ -11,100 +10,21 @@ use tower_http::{
     cors::{Any, CorsLayer},
     services::ServeDir, // Mantido apenas uma importação de ServeDir
 };
-
-#[derive(Serialize)]
-struct RetornoVideos{
-    id: i32,
-    id_video: String,
-    classe_video: String,
-    titulo_video: String,
+#[derive(Serialize, Deserialize, Debug)]
+pub struct Produto {
+    pub id: i32,
+    pub nome: String,
+    pub descricao: String,
+    pub valor: f64,
+    pub estoque: i32,
+    pub telefone: String,
+    pub imagem_nome: String,
+    pub criado_em: Option<String>,
 }
-#[derive(Deserialize, Debug)]
-struct YouTubeResponse {
-    items: Vec<YouTubeItem>,
-}
+async fn listar_produtos() -> Json<Vec<db::Produto>> {
+    let produtos = db::buscar_produtos().unwrap();
 
-#[derive(Deserialize, Debug)]
-struct YouTubeItem {
-    id: VideoId,
-    snippet: Snippet,
-}
-
-#[derive(Deserialize, Debug)]
-struct VideoId {
-    #[serde(rename = "videoId")]
-    video_id: Option<String>, // Pode ser None se o resultado for um canal/playlist
-}
-
-#[derive(Deserialize, Debug)]
-struct Snippet {
-    title: String,
-}
-//pesquisa youtube
-#[derive(Deserialize, Serialize, Debug)]
-struct PesquisaUsuario {
-    pergunta: String,
-}
-
-async fn tratar_pesquisa_usuario(
-    Json(payload): Json<PesquisaUsuario>
-) -> Json<Vec<RetornoVideos>> {
-
-    let lista = conectar_yt(payload)
-        .await
-        .unwrap_or_default();
-
-    Json(lista)
-}
-async fn conectar_yt(pesquisa_usuario: PesquisaUsuario) -> Result<Vec<RetornoVideos>, Box<dyn std::error::Error>> {
-
-    let key_youtube = env::var("YOUTUBE_API_KEY").unwrap_or_default();
-    let termo_pesquisa = pesquisa_usuario.pergunta; 
-    
-    let url = "https://www.googleapis.com/youtube/v3/search";
-    
-    let params = [
-        ("part", "snippet"),
-        ("q", &termo_pesquisa),
-        ("type", "video"),
-        ("maxResults", "5"),
-        ("key", &key_youtube),
-    ];
-
-    // 3. Criando o cliente HTTP e fazendo a requisição GET
-    let client = reqwest::Client::new();
-    let response = client
-        .get(url)
-        .query(&params)
-        .send()
-        .await?;
-    
-    //cria a lista de videos que vão ser enviados para o front
-    let mut lista_videos = Vec::new();
-    // 4. Verificando o status e tratando a resposta
-    if response.status().is_success() {
-        let dados: YouTubeResponse = response.json().await?;
-        let mut contador_id = 1;
-        for item in dados.items {
-            if let Some(id) = item.id.video_id {
-                lista_videos.push(RetornoVideos {
-                    id: contador_id,
-                    id_video: id,
-                    titulo_video: item.snippet.title,
-                    classe_video: termo_pesquisa.to_string(),
-                });
-                contador_id += 1;
-            }
-        }
-    } else {
-        println!("Erro na requisição: {}", response.status());
-         println!("{}", response.text().await?);
-    }
-
-    Ok(lista_videos)
-}
-async fn tratar_categorias(){
-    println!("não tem nada nessa função kkk");
+    Json(produtos)
 }
 #[tokio::main]
 async fn main() {
@@ -125,9 +45,9 @@ async fn main() {
 
     // Monta a aplicação com as rotas e arquivos estáticos (sem o ponto e vírgula no meio)
     let app = Router::new()
-        .route("/api/categorias", get(tratar_categorias))
         .route("/api/videoSearch", post(tratar_pesquisa_usuario))
         .route("/api/produtos", post(db::criar_produto))
+        .route("/api/produtos", get(listar_produtos))
         .nest_service("/", ServeDir::new("."))
         .layer(cors)
         .with_state(pool);
