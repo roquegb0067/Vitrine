@@ -1,4 +1,8 @@
-use axum::{extract::State, http::StatusCode, Json};
+use axum::{
+    extract::{Multipart, State},
+    http::StatusCode,
+    Json,
+};
 use serde::{Deserialize, Serialize};
 use sqlx::{sqlite::SqlitePool, Pool, Sqlite};
 use rusqlite::{Connection, Result};
@@ -60,57 +64,249 @@ pub async fn inicializar_tabelas(pool: &SqlitePool) {
 }
 
 // Handler exportado com 'pub'
+
+
 pub async fn criar_produto(
     State(pool): State<Pool<Sqlite>>,
-    Json(payload): Json<ProdutoPayload>,
+    mut multipart: Multipart,
 ) -> Result<(StatusCode, Json<RespostaApi>), (StatusCode, String)> {
+
     println!("deu certo o post do js!");
-    let imagem_nome = payload.imagem.and_then(|img| img.nome);
+
+    let mut produto = String::new();
+    let mut descricao: Option<String> = None;
+    let mut valor = 0.0;
+    let mut estoque = 0;
+    let mut telefone: Option<String> = None;
+
+    let mut imagem_bytes = None;
+    let mut imagem_extensao = None;
+
+
+    // Recebe todos os campos enviados pelo FormData
+    while let Some(field) = multipart.next_field().await
+        .map_err(|e| {
+            (
+                StatusCode::BAD_REQUEST,
+                format!("Erro ao receber formulário: {}", e)
+            )
+        })?
+    {
+
+        let nome_campo = field.name()
+            .unwrap_or("")
+            .to_string();
+
+
+        // -------------------------
+        // IMAGEM
+        // -------------------------
+
+        if nome_campo == "imagem" {
+
+            let nome_arquivo = field
+                .file_name()
+                .unwrap_or("imagem.jpg")
+                .to_string();
+
+            let extensao = nome_arquivo
+                .rsplit('.')
+                .next()
+                .unwrap_or("jpg")
+                .to_string();
+
+            let bytes = field.bytes()
+                .await
+                .map_err(|e| {
+                    (
+                        StatusCode::BAD_REQUEST,
+                        format!("Erro ao receber imagem: {}", e)
+                    )
+                })?;
+
+            imagem_bytes = Some(bytes);
+            imagem_extensao = Some(extensao);
+
+        }
+
+        // -------------------------
+        // OUTROS CAMPOS
+        // -------------------------
+
+        else {
+
+            let valor_campo = field
+                .text()
+                .await
+                .map_err(|e| {
+                    (
+                        StatusCode::BAD_REQUEST,
+                        format!("Erro ao receber campo: {}", e)
+                    )
+                })?;
+
+
+            match nome_campo.as_str() {
+
+                "produto" => {
+                    produto = valor_campo;
+                }
+
+                "descricao" => {
+                    if !valor_campo.trim().is_empty() {
+                        descricao = Some(valor_campo);
+                    }
+                }
+
+                "valor" => {
+                    valor = valor_campo
+                        .parse()
+                        .unwrap_or(0.0);
+                }
+
+                "estoque" => {
+                    estoque = valor_campo
+                        .parse()
+                        .unwrap_or(0);
+                }
+
+                "telefone" => {
+                    if !valor_campo.trim().is_empty() {
+                        telefone = Some(valor_campo);
+                    }
+                }
+
+                _ => {}
+            }
+        }
+    }
+
+
+    // -------------------------
+    // SALVA O PRODUTO NO BANCO
+    // -------------------------
 
     let resultado = sqlx::query(
         r#"
-        INSERT INTO produtos (nome, descricao, valor, estoque, telefone, imagem_nome)
-        VALUES (?, ?, ?, ?, ?, ?)
-        "#,
+        INSERT INTO produtos
+        (nome, descricao, valor, estoque, telefone)
+        VALUES (?, ?, ?, ?, ?)
+        "#
     )
-    .bind(&payload.produto)
-    .bind(&payload.descricao)
-    .bind(payload.valor)
-    .bind(payload.estoque)
-    .bind(&payload.telefone)
-    .bind(&imagem_nome)
+    .bind(&produto)
+    .bind(&descricao)
+    .bind(valor)
+    .bind(estoque)
+    .bind(&telefone)
     .execute(&pool)
     .await
-    .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, format!("Erro no banco: {}", e)))?;
+    .map_err(|e| {
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            format!("Erro no banco: {}", e)
+        )
+    })?;
+
+
+    // Pega o ID que o SQLite acabou de criar
+    let id = resultado.last_insert_rowid();
+
+
+    // -------------------------
+    // SALVA A IMAGEM
+    // -------------------------
+
+    if let Some(bytes) = imagem_bytes {
+
+        let extensao = imagem_extensao
+            .unwrap_or_else(|| "jpg".to_string());
+
+        let nome_arquivo =
+            format!("{}.{}", id, extensao);
+
+        let caminho =
+            format!("static/imagens/{}", nome_arquivo);
+
+
+        // Garante que a pasta existe
+        tokio::fs::create_dir_all("static/imagens")
+            .await
+            .map_err(|e| {
+                (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    format!("Erro ao criar pasta de imagens: {}", e)
+                )
+            })?;
+
+
+        // Salva os bytes da imagem
+        tokio::fs::write(&caminho, bytes)
+            .await
+            .map_err(|e| {
+                (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    format!("Erro ao salvar imagem: {}", e)
+                )
+            })?;
+
+
+        // Salva o nome da imagem no banco
+        sqlx::query(
+            "UPDATE produtos
+             SET imagem_nome = ?
+             WHERE id = ?"
+        )
+        .bind(&nome_arquivo)
+        .bind(id)
+        .execute(&pool)
+        .await
+        .map_err(|e| {
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                format!("Erro ao salvar caminho da imagem: {}", e)
+            )
+        })?;
+    }
+
+
+    // -------------------------
+    // RESPOSTA
+    // -------------------------
 
     Ok((
         StatusCode::CREATED,
         Json(RespostaApi {
             mensagem: "Produto salvo com sucesso no SQLite!".to_string(),
-            id: resultado.last_insert_rowid(),
+            id,
         }),
     ))
 }
-pub fn buscar_produtos() -> Result<Vec<Produto>, rusqlite::Error> {
-    let conn = rusqlite::Connection::open("produtos.db")?;
+pub async fn buscar_produtos(
+    State(pool): State<Pool<Sqlite>>,
+) -> Result<Json<Vec<Produto>>, (StatusCode, String)> {
 
-    let mut stmt = conn.prepare(
-        "SELECT id, nome, descricao, valor, estoque, telefone, imagem_nome, criado_em
-         FROM produtos"
-    )?;
-
-    let produtos = stmt.query_map([], |row| {
-        Ok(Produto {
-            id: row.get(0)?,
-            nome: row.get(1)?,
-            descricao: row.get(2)?,
-            valor: row.get(3)?,
-            estoque: row.get(4)?,
-            telefone: row.get(5)?,
-            imagem_nome: row.get(6)?,
-            criado_em: row.get(7)?,
-        })
+    let produtos = sqlx::query_as::<_, Produto>(
+        r#"
+        SELECT
+            id,
+            nome,
+            descricao,
+            valor,
+            estoque,
+            telefone,
+            imagem_nome,
+            criado_em
+        FROM produtos
+        "#
+    )
+    .fetch_all(&pool)
+    .await
+    .map_err(|e| {
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            format!("Erro ao buscar produtos: {}", e)
+        )
     })?;
 
-    produtos.collect()
+    Ok(Json(produtos))
 }
