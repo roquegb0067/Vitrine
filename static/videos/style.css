@@ -271,10 +271,10 @@ hr {
   color: white;
   margin: 0px;
 }
-button svg{
+.menuSidebarButton svg{
   color: #FF6500;
 }
-.menuSidebarButton{
+.menuSidebarButton {
   background: #202024;
   border: none;
   height: 36px;
