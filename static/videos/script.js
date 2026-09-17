@@ -26,7 +26,7 @@ async function PesquisaYouTube() {
     const produtos =
       await resposta.json();
     
-    
+    /*
     container_videos.innerHTML = "";
     
     
@@ -49,7 +49,7 @@ async function PesquisaYouTube() {
       
     });
     
-    
+    */
   } catch (erro) {
     
     console.error(
