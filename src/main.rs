@@ -5,7 +5,6 @@ use axum::{
 };
 use serde::{Deserialize, Serialize};
 use sqlx::sqlite::SqlitePool;
-use std::env; // Removido SocketAddr que não estava sendo usado
 use tower_http::{
     cors::{Any, CorsLayer},
     services::ServeDir, // Mantido apenas uma importação de ServeDir

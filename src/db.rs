@@ -1,6 +1,7 @@
 use axum::{extract::State, http::StatusCode, Json};
 use serde::{Deserialize, Serialize};
 use sqlx::{sqlite::SqlitePool, Pool, Sqlite};
+use rusqlite::{Connection, Result};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct ImagemInfo {
@@ -19,7 +20,6 @@ pub struct ProdutoPayload {
     pub telefone: Option<String>,
     pub imagem: Option<ImagemInfo>,
 }
-use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Produto {
