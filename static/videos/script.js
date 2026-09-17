@@ -22,31 +22,36 @@ async function PesquisaYouTube() {
     const resposta = await fetch("/api/produtos");
     const produtos =
       await resposta.json();
-      console.log(produtos);
-    /*
+    console.log(produtos);
     container_videos.innerHTML = "";
     
     
-    produtos.forEach(video => {
+    produtos.forEach(produtos => {
       
       const {
-        classe_video,
-        titulo_video,
-        id_video,
-        id
-      } = video;
-      
+        id,
+        nome,
+        descricao,
+        valor,
+        estoque,
+        telefone,
+        imagem_nome,
+        criado_em,
+      } = produtos;
       
       montar_cards(
-        classe_video,
-        titulo_video,
-        id_video,
-        id
+        id,
+        nome,
+        descricao,
+        valor,
+        estoque,
+        telefone,
+        imagem_nome,
+        criado_em,
       );
       
     });
     
-    */
   } catch (erro) {
     
     console.error(
@@ -57,16 +62,26 @@ async function PesquisaYouTube() {
 }
 
 function montar_cards(
-  classe_video,
-  titulo_video,
-  id_video,
-  id
+    id,
+    nome,
+    descricao,
+    valor,
+    estoque,
+    telefone,
+    imagem_nome,
+    criado_em
 ) {
   
-  const urlThumbnail =
-    `https://img.youtube.com/vi/${id_video}/hqdefault.jpg`;
+  // 1. Defina a URL base onde suas imagens ficam salvas no servidor Backend
+  const caminhoBackend = "https://seuservidor.com/uploads/"; 
   
-  
+  // 2. Garanta uma imagem padrão (fallback) caso o item não tenha imagem cadastrada
+  /*const urlThumbnail = imagem_nome 
+    ? `${caminhoBackend}${imagem_nome}` 
+    : "https://via.placeholder.com/300x180?text=Sem+Imagem";*/
+    
+    const urlThumbnail = '/static/uploads/meme1.jpg'
+
   let card_video = `
   
   <div class="video-card">
@@ -74,7 +89,7 @@ function montar_cards(
     <div class="video-header">
 
       <span class="video-class">
-        ${classe_video}
+        Estoque: ${estoque}
       </span>
 
       <button
@@ -86,18 +101,23 @@ function montar_cards(
 
     </div>
 
-
     <img
       src="${urlThumbnail}"
-      alt="${titulo_video}"
+      alt="${nome}"
       class="thumb-img"
     />
 
-
     <h3 class="video-title">
-      ${titulo_video}
+      ${nome}
     </h3>
 
+    <p class="video-description">
+      ${descricao}
+    </p>
+
+    <div class="video-footer">
+      <span class="price">R$ ${valor}</span>
+    </div>
 
     <p style="display: none;">
       ${id}
@@ -107,10 +127,9 @@ function montar_cards(
   
   `;
   
-  
   container_videos.innerHTML += card_video;
-  
 }
+
 
 async function categoriasDB(categoria) {
   openMenu();
@@ -126,10 +145,10 @@ async function categoriasDB(categoria) {
     
     // 2. Converte a resposta em Array/Lista vinda do Rust
     const objetoCategoriasGet = await dadosCategoriasGet.json();
-
+    
     // 3. Chama a função openclass passando a lista completa que veio da API
     openclass(objetoCategoriasGet);
-  
+    
     return objetoCategoriasGet;
     
   } catch (error) {
@@ -150,9 +169,10 @@ function openclass(objetoCategoriasGet) {
     }
   });
 }
+
 function criar(dados_menu, nomes_categorias) {
   if (!sidebar) return;
-    console.log(categoria)
+  console.log(categoria)
   // 1. Limpa o menu antes de criar os novos botões
   sidebar.innerHTML = `<h1>${categoria}</h1><hr />`;
   
