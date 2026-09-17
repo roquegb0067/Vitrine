@@ -7,7 +7,7 @@ let inputPesquisaYt = document.getElementById(
 );
 const sidebar = document.getElementById('sidebarMenu');
 
-async function PesquisaYouTube() {
+async function BuscarProdutos() {
   
   if (!inputPesquisaYt.value.trim()) return;
   
@@ -75,7 +75,8 @@ function montar_cards(
   const caminhoBackend = "/static/imagens"; 
   
   const urlThumbnail = imagem_nome 
-    ? `${caminhoBackend}${imagem_nome}`;
+    ? `${caminhoBackend}${imagem_nome}` 
+    : "https://via.placeholder.com/300x180?text=Sem+Imagem";
 
   let card_video = `
   
