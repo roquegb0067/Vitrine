@@ -72,7 +72,7 @@ function montar_cards(
     criado_em
 ) {
   
-  const caminhoBackend = "/static/imagens"; 
+  const caminhoBackend = "/static/imagens/"; 
   
   const urlThumbnail = imagem_nome 
     ? `${caminhoBackend}${imagem_nome}` 
