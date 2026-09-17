@@ -82,7 +82,6 @@ function montar_cards(
   <div class="video-card" onclick="abrirPlayer('${id}', '${nome}', '${descricao}', '${valor}', '${estoque}', '${telefone}', '${urlThumbnail}')">
 
     <div class="video-header">
-      <button type="button" class="more-options">⋮</button>
     </div>
 
     <img
