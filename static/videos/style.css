@@ -9,7 +9,7 @@ body {
   background: #121214;
   border: 1px solid #FF6500; /*#29292E;*/
   border-radius: 25px;
-  padding: 5px 10px 5px 18px;
+  padding: 5px 5px 5px 5px;
   max-width: 400px;
   margin: 10px auto;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -270,4 +270,15 @@ hr {
 .sidebar-menu h1{
   color: white;
   margin: 0px;
+}
+button svg{
+  color: #FF6500;
+}
+button{
+  background: #202024;
+  border: none;
+  height: 36px;
+  width: 36px;
+  margin-left: 0px;
+  border-radius: 50%;
 }

@@ -227,9 +227,7 @@ function criar(dados_menu, nomes_categorias) {
 // Função assíncrona para abrir e buscar a categoria do menu
 
 async function CategoriaMenu(categoria) {
-  if (categoria === 'classes' || categoria === 'interesses' || categoria === 'mais') {
     await categoriasDB(categoria);
-  }
   return categoria;
 }
 

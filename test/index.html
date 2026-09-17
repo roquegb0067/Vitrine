@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+    <div class="video-card" onclick="abrirPlayer('${id}', '${nome}', '${descricao}', '${valor}', '${estoque}', '${telefone}', '${urlThumbnail}')">
+
+    <div class="video-header">
+      <button type="button" class="more-options">⋮</button>
+    </div>
+
+    <img
+      src="${urlThumbnail}"
+      alt="${nome}"
+      class="thumb-img"
+    />
+
+    <h3 class="video-title">
+      ${nome}
+    </h3>
+
+    <div class="video-footer">
+      <span class="price">R$ ${valor}</span>
+    </div>
+
+    <p style="display: none;">${id}</p>
+
+  </div>
+  `
+</body>
+
+</html>
