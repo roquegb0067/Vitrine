@@ -20,11 +20,7 @@ pub struct Produto {
     pub imagem_nome: String,
     pub criado_em: Option<String>,
 }
-async fn listar_produtos() -> Json<Vec<db::Produto>> {
-    let produtos = db::buscar_produtos().unwrap();
 
-    Json(produtos)
-}
 #[tokio::main]
 async fn main() {
     // Carrega as variáveis do arquivo .env antes de conectar ao BD
