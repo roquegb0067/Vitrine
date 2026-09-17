@@ -108,7 +108,7 @@ function montar_cards(
 
 const modalVideo = document.getElementById('modal-video');
 const containerPlayer = document.getElementById('container-player');
-const btnFecharVideo = document.getElementById('btn-fechar-video');
+
 
 function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail) {
   if (!modalVideo || !containerPlayer) return;
@@ -118,7 +118,7 @@ function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail
   
   // Mensagem pré-formatada para o WhatsApp
   const mensagem = encodeURIComponent(`Olá! Tenho interesse no produto: ${nome} (R$ ${valor}).`);
-  const linkWhatsapp = `https://wa.me/+55${telefoneLimpo}?text=${mensagem}`;
+  const linkWhatsapp = `https://wa.me/${telefoneLimpo}?text=${mensagem}`;
 
   // Injeta o conteúdo com imagem e botão fixo na parte inferior
   containerPlayer.innerHTML = `
