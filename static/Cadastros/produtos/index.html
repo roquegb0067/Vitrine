@@ -9,55 +9,17 @@
 </head>
 
 <body>
-    <div class="container">
-        <!-- Botões superiores -->
-        <div class="nav-buttons">
-            <button type="button" class="btn-nav">Meus produtos</button>
-            <button type="button" class="btn-nav">Meu perfil</button>
-            <button type="button" class="btn-nav">Voltar</button>
-        </div>
-        
-        <!-- Formulário -->
-        <form action="#" method="POST" enctype="multipart/form-data">
-            
-            <!-- Input de Imagem / Arquivo -->
-            <div class="file-input-wrapper">
-                <label for="file-upload" class="custom-file-btn">Escolhar arquivo</label>
-                <input type="file" id="file-upload" name="imagem" onchange="updateFileName(this)">
-                <span class="file-name" id="file-name">Nenhum arquivo escolhido</span>
-            </div>
-            
-            <!-- Nome do Produto -->
-            <div class="input-group">
-                <input type="text" name="produto" placeholder="Qual é o produto?" required>
-            </div>
-            
-            <!-- Descrição -->
-            <div class="input-group">
-                <textarea name="descricao" placeholder="Digite a descrição aqui..."></textarea>
-            </div>
-            
-            <!-- Valor do Produto -->
-            <div class="input-group">
-                <input type="number" name="valor" placeholder="Valor produto">
-            </div>
-            
-            <!-- Quantidade em Estoque (CAMPO ADICIONADO) -->
-            <div class="input-group">
-                <input type="number" name="estoque" placeholder="Quantidade em estoque" min="0">
-            </div>
-            
-            <!-- Telefone -->
-            <div class="input-group">
-                <input type="tel" name="telefone" placeholder="Numero de telefone para compradores">
-            </div>
-            
-            <!-- Botão Salvar -->
-            <button onclick="enviarProduto(event)" type="button" class="btn-submit">Salvar</button>
-            
-        </form>
+    <div class="visor">
+        <h1>Cadastre seu produto</h1>
+        <div></div>
+        <input type="text" id="nome-produto" placeholder="Qual é o produto?" />
+        <textarea type="text" id="descricao-produto" placeholder="Descrição do produto"></textarea>
+        <input type="number" id="valor-produto" placeholder="Valor do produto" />
+        <input type="file" id="imagem-produto" />
+        <input type="text" id="estoque" placeholder="estoque-produto">
+        <input type="number" id="telefone" placeholder="Telefonepara contato de computadores">
+        <button onclick="enviarProduto()" type="submit">Salvar</button>
     </div>
-    
     <script src="script.js"></script>
 </body>
 

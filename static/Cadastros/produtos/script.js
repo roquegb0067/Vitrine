@@ -1,22 +1,9 @@
-// Atualiza o texto do nome do arquivo selecionado
-function updateFileName(input) {
-    const fileNameSpan = document.getElementById('file-name');
-    if (input.files && input.files.length > 0) {
-        fileNameSpan.textContent = input.files[0].name;
-    } else {
-        fileNameSpan.textContent = 'Nenhum arquivo escolhido';
-    }
-}
+async function enviarProduto() {
 
-// Função chamada pelo 'onclick' do botão no HTML
-async function enviarProduto(event) {
-    // Evita o recarregamento padrão do formulário se for um botão dentro de <form>
-    if (event) event.preventDefault();
-
-    const fileInput = document.getElementById('file-upload');
-    const produto = document.getElementById('produto').value;
-    const descricao = document.getElementById('descricao').value;
-    const valor = parseFloat(document.getElementById('valor').value.replace(',', '.')) || 0;
+    const fileInput = document.getElementById('imagem-produto');
+    const produto = document.getElementById('nome-produto').value;
+    const descricao = document.getElementById('descricao-produto').value;
+    const valor = parseFloat(document.getElementById('valor-produto').value.replace(',', '.')) || 0;
     const estoque = parseInt(document.getElementById('estoque').value, 10) || 0;
     const telefone = document.getElementById('telefone').value;
 
@@ -60,7 +47,6 @@ async function enviarProduto(event) {
         alert(`${data.mensagem} ID registrado: ${data.id}`);
 
         // Opcional: Limpa o formulário após o sucesso
-        document.getElementById('form-cadastro')?.reset();
         document.getElementById('file-name').textContent = 'Nenhum arquivo escolhido';
 
     } catch (error) {
