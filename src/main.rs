@@ -45,7 +45,6 @@ async fn main() {
 
     // Monta a aplicação com as rotas e arquivos estáticos (sem o ponto e vírgula no meio)
     let app = Router::new()
-        .route("/api/videoSearch", post(tratar_pesquisa_usuario))
         .route("/api/produtos", post(db::criar_produto))
         .route("/api/produtos", get(listar_produtos))
         .nest_service("/", ServeDir::new("."))
