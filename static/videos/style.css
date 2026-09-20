@@ -7,7 +7,8 @@ body {
   display: flex;
   align-items: center;
   background: #121214;
-  border: 1px solid #FF6500; /*#29292E;*/
+  border: 1px solid #FF6500;
+  /*#29292E;*/
   border-radius: 25px;
   padding: 5px 5px 5px 5px;
   max-width: 400px;
@@ -20,14 +21,18 @@ body {
   background: transparent;
   border: none;
   outline: none;
-  color: #FF6500 /*#e1e1e6*/;
+  color: #FF6500
+    /*#e1e1e6*/
+  ;
   font-size: 14px;
 }
 
 .search-btn {
   background: #202024;
   border: none;
-  color: #FF6500 /*#a8a8b3*/;
+  color: #FF6500
+    /*#a8a8b3*/
+  ;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -118,20 +123,24 @@ body {
   position: relative;
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
 }
+
 .modal-video-container::backdrop {
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(5px);
 }
+
 .modal-video-content {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.modal-video-content div{
+
+.modal-video-content div {
   display: flex;
   justify-content: space-between;
 }
-.rodapeReproducao button{
+
+.rodapeReproducao button {
   height: 40px;
   width: 80px;
   color: white;
@@ -144,6 +153,7 @@ body {
   font-weight: 200;
   padding-top: 0px;
 }
+
 .btn-close-video {
   align-self: flex-end;
   background: transparent;
@@ -153,6 +163,7 @@ body {
   cursor: pointer;
   padding: 5px 10px;
 }
+
 #container-player {
   position: relative;
   width: 100%;
@@ -160,6 +171,7 @@ body {
   /* Proporção 16:9 */
   height: 250px;
 }
+
 #container-player iframe {
   position: absolute;
   top: 0;
@@ -168,55 +180,73 @@ body {
   height: 40%;
   border-radius: 8px;
 }
+
 #menuPlayer {
-    margin-top: 45%;
-    background: black;
-    width: 80%;
-    /* Substituído height: 0px por max-height dinâmico */
-    max-height: 0;
-    overflow: hidden;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: column;
-    border-radius: 20px;
-    box-sizing: border-box;
-    padding-left: 5%;
-    box-shadow: 2px 0px 20px 4px gray;
-    gap: 10px;
-    opacity: 0;
-    pointer-events: none; /* Evita cliques enquanto invisível */
-    transition: opacity 0.3s ease, max-height 0.4s ease, padding 0.3s ease;
-    position: absolute;
+  margin-top: 45%;
+  background: black;
+  width: 80%;
+  /* Substituído height: 0px por max-height dinâmico */
+  max-height: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  border-radius: 20px;
+  box-sizing: border-box;
+  padding-left: 5%;
+  box-shadow: 2px 0px 20px 4px gray;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  /* Evita cliques enquanto invisível */
+  transition: opacity 0.3s ease, max-height 0.4s ease, padding 0.3s ease;
+  position: absolute;
 }
+
 #menuPlayer.active {
-    opacity: 1;
-    max-height: 300px; /* Ajuste conforme a altura necessária */
-    pointer-events: auto;
+  opacity: 1;
+  max-height: 300px;
+  /* Ajuste conforme a altura necessária */
+  pointer-events: auto;
 }
+
 #menuPlayer .btn-menu {
-    width: 90%;
-    height: 30px;
-    background: black;
-    box-shadow: 2px 1px 5px 2px white/*#29A891D1*/;
-    color: white;
-    border: 1px solid white;
-    border-radius: 2px;
-    margin: 0 auto;
-    opacity: 0;
-    transform: scale(0.5) translateY(10px);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+  width: 90%;
+  height: 30px;
+  background: black;
+  box-shadow: 2px 1px 5px 2px white
+    /*#29A891D1*/
+  ;
+  color: white;
+  border: 1px solid white;
+  border-radius: 2px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: scale(0.5) translateY(10px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
 }
 
 #menuPlayer.active .btn-menu {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+  opacity: 1;
+  transform: scale(1) translateY(0);
 }
 
 /* DELAYS CASCATA */
-#menuPlayer.active .btn-menu:nth-child(1) { transition-delay: 0.1s; }
-#menuPlayer.active .btn-menu:nth-child(2) { transition-delay: 0.2s; }
-#menuPlayer.active .btn-menu:nth-child(3) { transition-delay: 0.3s; }
-#menuPlayer.active .btn-menu:nth-child(4) { transition-delay: 0.4s; }
+#menuPlayer.active .btn-menu:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+#menuPlayer.active .btn-menu:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+#menuPlayer.active .btn-menu:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+#menuPlayer.active .btn-menu:nth-child(4) {
+  transition-delay: 0.4s;
+}
 
 /* --- Sidebar / Menu Lateral --- */
 /*menu lateral esquerdo sidebar,  page youtube*/
@@ -239,12 +269,15 @@ body {
   padding: 20px;
   box-sizing: border-box;
 }
+
 .sidebar-menu.active {
   transform: translateX(0);
 }
+
 hr {
   width: 100%;
 }
+
 .sidebar-menu button {
   width: 90%;
   height: 30px;
@@ -254,18 +287,22 @@ hr {
   background: black;
   color: white;
 }
+
 .fechar {
   position: fixed;
   bottom: 10px;
   margin-left: 5px;
 }
-.sidebar-menu h1{
+
+.sidebar-menu h1 {
   color: white;
   margin: 0px;
 }
-.menuSidebarButton svg{
+
+.menuSidebarButton svg {
   color: #FF6500;
 }
+
 .menuSidebarButton {
   background: #202024;
   border: none;
@@ -274,11 +311,35 @@ hr {
   margin-left: 0px;
   border-radius: 50%;
 }
-.price{
+
+.price {
   color: red;
   font-size: 20px;
   font-weight: 300;
   margin-top: 10px;
   background: #39051C;
   border-radius: 5px;
+}
+
+.rodape-whatsapp-fixo {
+  position: fixed;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  width: 95%;
+  padding: 3px;
+}
+
+.rodape-whatsapp-fixo a {
+  display: block;
+  width: 95%;
+  text-align: center;
+  background-color: #25D366;
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
