@@ -8,144 +8,100 @@ let inputPesquisaYt = document.getElementById(
 const sidebar = document.getElementById('sidebarMenu');
 
 async function BuscarProdutos() {
-  
   if (!inputPesquisaYt.value.trim()) return;
   
-  
-  const dados = {
-    pergunta: inputPesquisaYt.value
-  };
-  
-  
   try {
-    
     const resposta = await fetch("/api/produtos");
-    const produtos =
-      await resposta.json();
+    const produtos = await resposta.json();
     console.log(produtos);
+    
+    // Limpa os cards anteriores
     container_videos.innerHTML = "";
     
-    
-    produtos.forEach(produtos => {
-      
-      const {
-        id,
-        nome,
-        descricao,
-        valor,
-        estoque,
-        telefone,
-        imagem_nome,
-        criado_em,
-      } = produtos;
-      
-      montar_cards(
-        id,
-        nome,
-        descricao,
-        valor,
-        estoque,
-        telefone,
-        imagem_nome,
-        criado_em,
-      );
-      
+    // Renderiza cada card de forma segura
+    produtos.forEach(produto => {
+      montar_cards(produto);
     });
     
   } catch (erro) {
-    
-    console.error(
-      'Erro ao pesquisar vídeos:',
-      erro
-    );
+    console.error('Erro ao pesquisar produtos:', erro);
   }
 }
 
-function montar_cards(
-    id,
-    nome,
-    descricao,
-    valor,
-    estoque,
-    telefone,
-    imagem_nome,
-    criado_em
-) {
-  
+function montar_cards(produto) {
   const caminhoBackend = "/static/imagens/"; 
-  
-  const urlThumbnail = imagem_nome 
-    ? `${caminhoBackend}${imagem_nome}` 
+  const urlThumbnail = produto.imagem_nome 
+    ? `${caminhoBackend}${produto.imagem_nome}` 
     : "https://via.placeholder.com/300x180?text=Sem+Imagem";
 
-  let card_video = `
-  <div class="video-card" onclick="abrirPlayer('${id}', '${nome}', '${descricao}', '${valor}', '${estoque}', '${telefone}', '${urlThumbnail}')">
-
-    <div class="video-header">
-    </div>
-
-    <img
-      src="${urlThumbnail}"
-      alt="${nome}"
-      class="thumb-img"
-    />
-
-    <h3 class="video-title">
-      ${nome}
-    </h3>
-
-    <div class="video-footer">
-      <span class="price">R$ ${valor}</span>
-    </div>
-
-    <p style="display: none;">${id}</p>
-
-  </div>
-  `;
+  // Cria o elemento principal do card
+  const card = document.createElement('div');
+  card.className = 'video-card';
   
-  container_videos.innerHTML += card_video;
+  card.innerHTML = `
+    <div class="video-header"></div>
+    <img src="${urlThumbnail}" alt="${produto.nome}" class="thumb-img" />
+    <h3 class="video-title">${produto.nome}</h3>
+    <div class="video-footer">
+      <span class="price">R$ ${produto.valor}</span>
+    </div>
+  `;
+
+  // Adiciona o evento de clique via JS (evita problemas com quebras de linha/aspas na descrição)
+  card.addEventListener('click', () => {
+    abrirPlayer(
+      produto.id,
+      produto.nome,
+      produto.descricao,
+      produto.valor,
+      produto.estoque,
+      produto.telefone,
+      urlThumbnail
+    );
+  });
+  
+  container_videos.appendChild(card);
 }
 
+// Manipulação do Modal e Fechamento
 const modalVideo = document.getElementById('modal-video');
 const containerPlayer = document.getElementById('container-player');
 const btnFecharVideo = document.getElementById('btn-fechar-video');
-btnFecharVideo.addEventListener('click', () => { 
-    modalVideo.innerHTML = ""; 
-});
+
+if (btnFecharVideo && modalVideo) {
+  btnFecharVideo.addEventListener('click', () => { 
+    modalVideo.close(); 
+  });
+}
 
 function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail) {
   if (!modalVideo || !containerPlayer) return;
 
-  // Sanitiza o telefone removendo caracteres não numéricos
   const telefoneLimpo = telefone ? telefone.replace(/\D/g, '') : '';
-  
-  // Mensagem pré-formatada para o WhatsApp
   const mensagem = encodeURIComponent(`Olá! Tenho interesse no produto: ${nome} (R$ ${valor}).`);
-  const linkWhatsapp = `https://wa.me/${telefoneLimpo}?text=${mensagem}`;
+  const linkWhatsapp = `https://wa.me/+55${telefoneLimpo}?text=${mensagem}`;
 
-  // Injeta o conteúdo com imagem e botão fixo na parte inferior
+  // Formata o texto para manter quebras de linha se existirem na descrição
+  const descricaoFormatada = (descricao || '').replace(/\n/g, '<br>');
+
   containerPlayer.innerHTML = `
-  
     <div class="modal-detalhes-produto" style="display: flex; flex-direction: column; min-height: 100%; padding-bottom: 70px;">
       
-      <!-- Imagem Principal -->
       <img 
         src="${urlThumbnail}" 
         alt="${nome}" 
         style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 8px;"
       />
 
-      <!-- Detalhes do Produto -->
       <div style="padding: 16px 0;">
         <h2 style="margin-top: 0;">${nome}</h2>
         <p class="price">R$ ${valor}</p>
         
         <p style="margin-top: 16px; line-height: 1.5; color: white;">
-          ${descricao}
+          ${descricaoFormatada}
         </p>
       </div>
 
-      <!-- Botão do WhatsApp Preso no Rodapé -->
       <div class="rodape-whatsapp-fixo">
         <a 
           href="${linkWhatsapp}" 
@@ -159,6 +115,7 @@ function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail
     </div>
   `;
 
+  // Abre o modal de forma modal
   modalVideo.showModal();
 }
 
