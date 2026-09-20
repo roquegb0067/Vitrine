@@ -110,7 +110,7 @@ const modalVideo = document.getElementById('modal-video');
 const containerPlayer = document.getElementById('container-player');
 const btnFecharVideo = document.getElementById('btn-fechar-video');
 btnFecharVideo.addEventListener('click', () => { 
-    containerPlayer.innerHTML = ""; 
+    modalVideo.innerHTML = ""; 
 });
 
 function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail) {
