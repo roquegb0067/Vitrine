@@ -96,7 +96,7 @@ function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail
       <div style="padding: 16px 0;">
         <h2 style="margin-top: 0;">${nome}</h2>
         <p class="price">R$ ${valor}</p>
-        
+        <br />
         <p style="margin-top: 16px; line-height: 1.5; color: white;">
           ${descricaoFormatada}
         </p>
