@@ -311,7 +311,6 @@ hr {
   margin-left: 0px;
   border-radius: 50%;
 }
-
 .price {
   color: red;
   font-size: 20px;
@@ -343,6 +342,25 @@ hr {
   text-decoration: none;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
-.textDadosProdutos{
+.textDadosProdutos {
   display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.textDadosProdutos h2 {
+  margin: 0 0 10px 0;
+}
+
+.textDadosProdutos .price {
+  align-self: flex-start;
+  margin: 0 0 10px 0;
+}
+
+.textDadosProdutos p {
+  margin: 0;
+  line-height: 1.5;
+  color: white;
 }
