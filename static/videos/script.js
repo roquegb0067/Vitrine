@@ -93,7 +93,7 @@ function abrirPlayer(id, nome, descricao, valor, estoque, telefone, urlThumbnail
         style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 8px;"
       />
 
-      <div style="padding: 16px 0;">
+      <div style="padding: 16px 0; display: line;" class="textDadosProdutos">
         <h2 style="margin-top: 0;">${nome}</h2>
         <p class="price">R$ ${valor}</p>
         <br />
