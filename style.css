@@ -468,3 +468,53 @@ body {
     font-size: 18px;
   }
 }
+a{
+  text-decoration: none;
+}
+.buttonSide {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #202024;
+  border: 1px solid #29292e;
+  border-radius: 999px;               /* Bem redondinho nas pontas */
+  padding: 4px 16px 4px 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  user-select: none;
+}
+
+.buttonSide:hover {
+  background-color: #29292e;
+  border-color: #FF6500;
+}
+
+.buttonSide .icon-btn.profile-btn {
+  background: #2c2c32;
+  border: none;
+  width: 48px;                        /* Círculo maior */
+  height: 38px;
+  border-radius: 50%;
+  color: #FF6500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Aumenta o SVG da pessoa dentro do círculo */
+.buttonSide .icon-btn.profile-btn svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.2;                  /* Traço um pouco mais encorpado */
+}
+
+.buttonSide span {
+  color: #e1e1e6;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.buttonSide:hover span {
+  color: #ffffff;
+}

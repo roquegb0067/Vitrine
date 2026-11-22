@@ -210,39 +210,3 @@ function irParaSlide(index) {
 }
 
 // ================= 5. CADASTRO DE PRODUTO E PERFIL =================
-const modalCadastro = document.getElementById('modal-cadastro');
-
-function abrirModalCadastro() {
-  modalCadastro.showModal();
-}
-
-function fecharModalCadastro() {
-  modalCadastro.close();
-}
-
-async function salvarProduto(event) {
-  event.preventDefault();
-  const formData = new FormData(event.target);
-
-  try {
-    const resposta = await fetch('/api/produtos', {
-      method: 'POST',
-      body: formData // Envia texto + arquivo de imagem (multipart/form-data) para o Rust
-    });
-
-    if (resposta.ok) {
-      fecharModalCadastro();
-      event.target.reset();
-      carregarTodosProdutos(); // Atualiza o feed na hora
-    } else {
-      alert('Erro ao cadastrar produto.');
-    }
-  } catch (erro) {
-    console.error('Erro no envio:', erro);
-  }
-}
-
-function abrirPerfil() {
-  // Você pode redirecionar para /perfil ou abrir um modal de login/usuário
-  window.location.href = "/perfil";
-}
