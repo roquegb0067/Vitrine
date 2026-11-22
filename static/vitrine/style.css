@@ -54,6 +54,7 @@ body {
   border-radius: 16px;
   padding: 10px;
   max-width: 400px;
+  max-height: 300px;
   margin: 15px auto;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
@@ -73,9 +74,9 @@ body {
 }
 
 .thumb-img {
-  width: 100%;               /* Ocupa a largura disponível do card */
-  aspect-ratio: 16 / 9;      /* Trava a proporção em 16:9 */
-  max-height: 220px;         /* Trava uma altura máxima de segurança */
+  width: 100%;
+  aspect-ratio: 4 / 3;       /* Trava a proporção em 4:3 */
+  max-height: 260px;         /* Trava uma altura máxima de segurança */
   background: #202024;
   border-radius: 10px;
   display: flex;
@@ -84,9 +85,10 @@ body {
   color: #7c7c8a;
   font-size: 13px;
   border: 1px dashed #29292e;
-  object-fit: cover;         /* Preenche o quadro sem esticar/achatar */
-  object-position: center;   /* Centraliza o foco da imagem */
+  object-fit: cover;
+  object-position: center;
 }
+
 
 .video-title {
   color: white;
