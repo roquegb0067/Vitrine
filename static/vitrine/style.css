@@ -84,6 +84,7 @@ body {
   font-size: 13px;
   border: 1px dashed #29292e;
   object-fit: cover;
+  max-height: 300px;
 }
 
 .video-title {
