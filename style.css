@@ -1,0 +1,470 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #09090a;
+  color: #e1e1e6;
+  padding-top: 75px; /* Espaço para o menu fixo */
+}
+
+/* ================= MENU SUPERIOR (HEADER) ================= */
+.top-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  background: #121214;
+  border-bottom: 1px solid #202024;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+  z-index: 900;
+}
+
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  font-weight: 800;
+  font-size: 18px;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.brand-logo span {
+  color: #FF6500;
+}
+
+.icon-btn {
+  background: #202024;
+  border: 1px solid #29292e;
+  color: #FF6500;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  background: #29292e;
+}
+
+/* Barra de Pesquisa no Menu */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #09090a;
+  border: 1px solid #29292e;
+  border-radius: 25px;
+  padding: 3px 5px 3px 14px;
+  flex: 1;
+  max-width: 450px;
+  transition: border-color 0.2s;
+}
+
+.search-box:focus-within {
+  border-color: #FF6500;
+}
+
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 14px;
+  min-width: 60px;
+}
+
+.search-btn {
+  background: #202024;
+  border: none;
+  color: #FF6500;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: #FF6500;
+  color: #000;
+}
+
+/* Botão Cadastrar Produto */
+.btn-cadastrar {
+  background: #FF6500;
+  color: #000;
+  border: none;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-cadastrar:hover {
+  background: #ff7b24;
+}
+
+/* ================= CONTAINER PRINCIPAL ================= */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* ================= CARROSSEL ================= */
+.carousel-section {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid #202024;
+  background: #121214;
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s ease-in-out;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 24px 50px;
+  background: linear-gradient(135deg, #18181b 0%, #27150a 100%);
+}
+
+.slide-content .badge {
+  background: #FF6500;
+  color: #000;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.slide-content h2 {
+  font-size: 24px;
+  color: #fff;
+  margin: 8px 0 6px;
+}
+
+.slide-content p {
+  font-size: 14px;
+  color: #a8a8b3;
+  max-width: 500px;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: 1px solid #29292e;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.carousel-arrow.prev { left: 10px; }
+.carousel-arrow.next { right: 10px; }
+.carousel-arrow:hover { border-color: #FF6500; color: #FF6500; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #505059;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #FF6500;
+  width: 20px;
+  border-radius: 4px;
+}
+
+/* ================= FEED DE CARDS (GRID) ================= */
+.section-title {
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #fff;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.video-card {
+  background: #121214;
+  border: 1px solid #202024;
+  border-radius: 16px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+  border-color: #FF6500;
+}
+
+.thumb-img {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Proporção controlada */
+  max-height: 200px;
+  background: #202024;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.video-title {
+  color: white;
+  font-size: 16px;
+  margin: 10px 0 8px;
+  font-weight: 500;
+}
+
+.video-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  color: #ff5959;
+  font-size: 17px;
+  font-weight: 600;
+  background: #39051C;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background: #121214;
+  border-right: 1px solid #202024;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.7);
+  z-index: 999;
+  transform: translateX(-100%);
+  transition: transform 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.sidebar-menu.active {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.sidebar-header h1 {
+  font-size: 20px;
+  color: #FF6500;
+}
+
+.btn-fechar-sidebar {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sidebar-menu hr {
+  border: 0;
+  border-top: 1px solid #29292e;
+  margin-bottom: 12px;
+}
+
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.sidebar-list button {
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid #29292e;
+  background: #09090a;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar-list button:hover {
+  border-color: #FF6500;
+  color: #FF6500;
+}
+
+/* ================= MODAIS ================= */
+.modal-video-container {
+  border: 1px solid #29292e;
+  border-radius: 16px;
+  background: #121214;
+  color: white;
+  padding: 16px;
+  width: 92%;
+  max-width: 600px;
+  margin: auto;
+}
+
+.modal-video-container::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.btn-close-video {
+  background: #202024;
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.rodape-whatsapp-fixo {
+  margin-top: 20px;
+}
+
+.rodape-whatsapp-fixo a {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: #25D366;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Formulário de Cadastro */
+.modal-header-cadastro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.form-cadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-cadastro label {
+  font-size: 13px;
+  color: #a8a8b3;
+}
+
+.form-cadastro input, .form-cadastro textarea {
+  background: #09090a;
+  border: 1px solid #29292e;
+  border-radius: 8px;
+  padding: 10px;
+  color: white;
+  font-size: 14px;
+}
+
+.form-cadastro input:focus, .form-cadastro textarea:focus {
+  outline: none;
+  border-color: #FF6500;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-salvar-produto {
+  margin-top: 8px;
+  background: #FF6500;
+  color: #000;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Responsivo Mobile */
+@media (max-width: 600px) {
+  .brand-logo, .btn-text {
+    display: none; /* Economiza espaço no celular deixando só os ícones */
+  }
+  .carousel-section {
+    height: 160px;
+  }
+  .slide-content h2 {
+    font-size: 18px;
+  }
+}
