@@ -159,7 +159,7 @@ function openclass(objetoCategoriasGet) {
     }
   });
 }
-
+/*
 function criar(dados_menu, nomes_categorias) {
   if (!sidebar) return;
   console.log(categoria)
@@ -225,4 +225,4 @@ document.addEventListener('touchend', (e) => {
   
   xInicial = 0;
   yInicial = 0;
-}, false);
+}, false);*/
