@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Perfil - LOJAPRO</title>
+  <link rel="stylesheet" href="/menu/css/perfil.css" />
+</head>
+<body>
+
+  <!-- ================= MENU SUPERIOR ================= -->
+  <header class="top-navbar">
+    <div class="nav-left">
+      <button class="icon-btn" onclick="window.location.href='/'" title="Voltar ao Início">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+      <span class="brand-logo">MEU<span>PERFIL</span></span>
+    </div>
+
+    <div class="nav-right">
+      <button class="btn-sair" onclick="fazerLogout()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>Sair</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main class="perfil-container">
+
+    <!-- CARTÃO DO CABEÇALHO DO USUÁRIO -->
+    <section class="profile-header-card">
+      <div class="avatar-wrapper">
+        <img id="avatarPreview" src="https://via.placeholder.com/120/202024/FF6500?text=USER" alt="Foto de Perfil" />
+        <label for="inputFotoPerfil" class="btn-trocar-foto" title="Alterar foto">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </label>
+        <input type="file" id="inputFotoPerfil" accept="image/*" hidden onchange="previewFoto(event)" />
+      </div>
+
+      <div class="profile-info">
+        <h1 id="displayNome">Carregando...</h1>
+        <p id="displayEmail" class="email-text">usuario@email.com</p>
+        <span class="badge-verificado">Conta Ativa</span>
+      </div>
+
+      <div class="profile-stats">
+        <div class="stat-box">
+          <strong id="statProdutos">0</strong>
+          <span>Anúncios</span>
+        </div>
+        <div class="stat-box">
+          <strong id="statVendas">100%</strong>
+          <span>Reputação</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABAS DE NAVEGAÇÃO -->
+    <nav class="perfil-tabs">
+      <button class="tab-btn active" onclick="trocarAba('dados', this)">Dados Pessoais</button>
+      <button class="tab-btn" onclick="trocarAba('produtos', this)">Meus Produtos</button>
+      <button class="tab-btn" onclick="trocarAba('seguranca', this)">Segurança</button>
+    </nav>
+
+    <!-- ================= ABA 1: DADOS PESSOAIS ================= -->
+    <section id="aba-dados" class="tab-content active">
+      <form id="formDadosPerfil" class="card-form" onsubmit="salvarDadosPerfil(event)">
+        <h2>Informações da Conta</h2>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome Completo / Loja</label>
+            <input type="text" id="inputNome" name="nome" required placeholder="Seu nome ou nome da loja" />
+          </div>
+
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="inputEmail" name="email" required placeholder="seu@email.com" />
+          </div>
+
+          <div class="form-group">
+            <label>WhatsApp (Padrão para anúncios)</label>
+            <input type="tel" id="inputTelefone" name="telefone" required placeholder="(42) 99999-9999" />
+          </div>
+
+          <div class="form-group">
+            <label>Cidade / Estado</label>
+            <input type="text" id="inputCidade" name="cidade" placeholder="Ex: Ponta Grossa - PR" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Sobre você / Descrição da Loja</label>
+          <textarea id="inputBio" name="bio" rows="3" placeholder="Conte um pouco sobre o que você vende ou seu horário de atendimento..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <span id="msgFeedback" class="feedback-msg"></span>
+          <button type="submit" class="btn-primary">Salvar Alterações</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= ABA 2: MEUS PRODUTOS POSTADOS ================= -->
+    <section id="aba-produtos" class="tab-content">
+      <div class="produtos-header">
+        <h2>Produtos Publicados</h2>
+        <a href="/static/Cadastros/produtos/">
+        <button class="btn-primary" onclick="window.location.href='/'">+ Novo Produto</button></a>
+      </div>
+
+      <div id="listaMeusProdutos" class="meus-produtos-grid">
+        <!-- Os produtos do usuário serão carregados via JS aqui -->
+      </div>
+    </section>
+
+    <!-- ================= ABA 3: SEGURANÇA ================= -->
+    <section id="aba-seguranca" class="tab-content">
+      <form class="card-form" onsubmit="alterarSenha(event)">
+        <h2>Alterar Senha</h2>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Senha Atual</label>
+            <input type="password" name="senha_atual" required placeholder="••••••••" />
+          </div>
+          <div class="form-group">
+            <label>Nova Senha</label>
+            <input type="password" name="nova_senha" required placeholder="••••••••" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Atualizar Senha</button>
+        </div>
+      </form>
+
+      <div class="card-form danger-zone">
+        <h3>Zona de Perigo</h3>
+        <p>Ao excluir sua conta, todos os seus produtos e dados serão removidos permanentemente.</p>
+        <button type="button" class="btn-danger" onclick="excluirConta()">Excluir Minha Conta</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Troque o script antigo por este módulo -->
+  <script type="module" src="js/perfil.js"></script>
+</body>
+
+</html>

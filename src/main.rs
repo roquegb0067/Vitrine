@@ -1,46 +1,39 @@
 mod db;
+mod perfil;
+
 use axum::{
-    routing::{get, post},
-    Json, Router,
+    routing::{delete, get, post, put},
+    Router,
 };
-use serde::{Deserialize, Serialize};
 use sqlx::sqlite::SqlitePool;
 use tower_http::{
     cors::{Any, CorsLayer},
-    services::ServeDir, // Mantido apenas uma importação de ServeDir
+    services::ServeDir,
 };
-#[derive(Serialize, Deserialize, Debug)]
-pub struct Produto {
-    pub id: i32,
-    pub nome: String,
-    pub descricao: String,
-    pub valor: f64,
-    pub estoque: i32,
-    pub telefone: String,
-    pub imagem_nome: String,
-    pub criado_em: Option<String>,
-}
 
 #[tokio::main]
 async fn main() {
-    // Carrega as variáveis do arquivo .env antes de conectar ao BD
     dotenvy::dotenv().ok();
 
     let pool = SqlitePool::connect("sqlite://produtos.db?mode=rwc")
         .await
         .expect("Falha ao conectar no banco de dados SQLite");
 
-    // Inicializa a tabela através do módulo db
     db::inicializar_tabelas(&pool).await;
+    perfil::inicializar_tabela_perfil(&pool).await;
 
     let cors = CorsLayer::new()
         .allow_origin(Any)
         .allow_methods(Any)
         .allow_headers(Any);
 
-    // Monta a aplicação com as rotas e arquivos estáticos (sem o ponto e vírgula no meio)
     let app = Router::new()
         .route("/api/produtos", get(db::buscar_produtos).post(db::criar_produto))
+        .route("/api/produtos/{id}", delete(perfil::deletar_produto))
+        .route("/api/perfil", get(perfil::obter_perfil).put(perfil::atualizar_perfil).delete(perfil::excluir_conta))
+        .route("/api/perfil/avatar", post(perfil::upload_avatar))
+        .route("/api/perfil/senha", put(perfil::alterar_senha))
+        .route("/api/logout", post(perfil::logout))
         .nest_service("/", ServeDir::new("."))
         .layer(cors)
         .with_state(pool);
