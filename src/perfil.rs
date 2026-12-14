@@ -59,6 +59,7 @@ pub struct AtualizarPerfilPayload {
     pub bio: Option<String>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Deserialize)]
 pub struct AlterarSenhaPayload {
     pub senha_atual: String,

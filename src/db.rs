@@ -6,15 +6,15 @@ use axum::{
 use serde::{Deserialize, Serialize};
 use sqlx::{sqlite::SqlitePool, FromRow, Pool, Sqlite};
 
-#[derive(Debug, Serialize, Deserialize)]
+/*#[derive(Debug, Serialize, Deserialize)]
 pub struct ImagemInfo {
     pub nome: Option<String>,
     #[serde(rename = "tamanhoBytes")]
     pub tamanho_bytes: Option<i64>,
     pub tipo: Option<String>,
-}
+}*/
 
-#[derive(Debug, Deserialize)]
+/*#[derive(Debug, Deserialize)]
 pub struct ProdutoPayload {
     pub produto: String,
     pub descricao: Option<String>,
@@ -23,7 +23,7 @@ pub struct ProdutoPayload {
     pub telefone: Option<String>,
     pub imagem: Option<ImagemInfo>,
 }
-
+*/
 #[derive(Serialize, Deserialize, Debug, FromRow)]
 pub struct Produto {
     pub id: i32,
