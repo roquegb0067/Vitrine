@@ -34,7 +34,7 @@ async fn main() {
         .route("/api/perfil/avatar", post(perfil::upload_avatar))
         .route("/api/perfil/senha", put(perfil::alterar_senha))
         .route("/api/logout", post(perfil::logout))
-        .route("/api/login", post(autenticar::autenticar_login))
+        .route("/api/login", post(perfil::autenticar_login))
         .nest_service("/", ServeDir::new("."))
         .layer(cors)
         .with_state(pool);
