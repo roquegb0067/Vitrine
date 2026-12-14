@@ -82,7 +82,7 @@ const usuario_autenticado = false;
 pub async fn obter_perfil(
     State(pool): State<Pool<Sqlite>>,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
-    if(usuario_autenticado == false){
+    if usuario_autenticado == false{
     erro = "usuario nãoautenticado.";
         return erro
     }
@@ -110,7 +110,7 @@ pub async fn atualizar_perfil(
     State(pool): State<Pool<Sqlite>>,
     Json(payload): Json<AtualizarPerfilPayload>,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
-    if(usuario_autenticado == false){
+    if usuario_autenticado == false{
     erro = "usuario nãoautenticado.";
         return erro
     }
@@ -148,7 +148,7 @@ pub async fn upload_avatar(
     State(pool): State<Pool<Sqlite>>,
     mut multipart: Multipart,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
-    if(usuario_autenticado == false){
+    if usuario_autenticado == false{
     erro = "usuario nãoautenticado.";
         return erro
     }
@@ -222,7 +222,7 @@ pub async fn deletar_produto(
     State(pool): State<Pool<Sqlite>>,
     Path(id): Path<i64>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
-    if(usuario_autenticado == false){
+    if usuario_autenticado == false{
     erro = "usuario nãoautenticado.";
         return erro
     }
@@ -256,7 +256,7 @@ pub async fn deletar_produto(
 pub async fn alterar_senha(
     Json(_payload): Json<AlterarSenhaPayload>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
-    if(usuario_autenticado == false){
+    if usuario_autenticado == false{
     erro = "usuario nãoautenticado.";
         return erro
     }
@@ -276,7 +276,7 @@ pub async fn logout() -> Json<MensagemResposta> {
 pub async fn excluir_conta(
     State(pool): State<Pool<Sqlite>>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
-    if(usuario_autenticado == false){
+    if usuario_autenticado == false{
     erro = "usuario nãoautenticado.";
         return erro
     }
