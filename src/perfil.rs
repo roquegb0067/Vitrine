@@ -2,9 +2,17 @@ use axum::{
     extract::{Multipart, Path, State},
     http::StatusCode,
     Json,
+    response::IntoResponse,
+    Json,
+};
+use argon2::{Argon2, PasswordHash, PasswordVerifier};
+use axum::{
+    extract::State,
+    http::StatusCode,
+    
 };
 use serde::{Deserialize, Serialize};
-use sqlx::{FromRow, Pool, Sqlite, SqlitePool};
+use sqlx::{FromRow, Pool, Sqlite, SqlitePool, PgPool};
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct PerfilUsuario {
@@ -69,11 +77,15 @@ pub async fn inicializar_tabela_perfil(pool: &SqlitePool) {
     .await
     .expect("Falha ao inserir perfil inicial");
 }
-
+const usuario_autenticado = false;
 /// GET /api/perfil
 pub async fn obter_perfil(
     State(pool): State<Pool<Sqlite>>,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
+    if(usuario_autenticado === false){
+    erro = "usuario nãoautenticado.";
+        return erro
+    }
     let perfil = sqlx::query_as::<_, PerfilUsuario>(
         r#"
         SELECT id, nome, email, telefone, cidade, bio, avatar, atualizado_em
@@ -98,6 +110,10 @@ pub async fn atualizar_perfil(
     State(pool): State<Pool<Sqlite>>,
     Json(payload): Json<AtualizarPerfilPayload>,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
+    if(usuario_autenticado === false){
+    erro = "usuario nãoautenticado.";
+        return erro
+    }
     sqlx::query(
         r#"
         UPDATE perfil
@@ -132,6 +148,10 @@ pub async fn upload_avatar(
     State(pool): State<Pool<Sqlite>>,
     mut multipart: Multipart,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
+    if(usuario_autenticado === false){
+    erro = "usuario nãoautenticado.";
+        return erro
+    }
     let mut avatar_salvo: Option<String> = None;
 
     while let Some(field) = multipart
@@ -202,6 +222,10 @@ pub async fn deletar_produto(
     State(pool): State<Pool<Sqlite>>,
     Path(id): Path<i64>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
+    if(usuario_autenticado === false){
+    erro = "usuario nãoautenticado.";
+        return erro
+    }
     let imagem_nome: Option<String> = sqlx::query_scalar("SELECT imagem_nome FROM produtos WHERE id = ?")
         .bind(id)
         .fetch_optional(&pool)
@@ -232,6 +256,10 @@ pub async fn deletar_produto(
 pub async fn alterar_senha(
     Json(_payload): Json<AlterarSenhaPayload>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
+    if(usuario_autenticado === false){
+    erro = "usuario nãoautenticado.";
+        return erro
+    }
     Ok(Json(MensagemResposta {
         mensagem: "Senha atualizada com sucesso".to_string(),
     }))
@@ -248,6 +276,10 @@ pub async fn logout() -> Json<MensagemResposta> {
 pub async fn excluir_conta(
     State(pool): State<Pool<Sqlite>>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
+    if(usuario_autenticado === false){
+    erro = "usuario nãoautenticado.";
+        return erro
+    }
     sqlx::query("DELETE FROM perfil WHERE id = 1")
         .execute(&pool)
         .await
@@ -258,4 +290,109 @@ pub async fn excluir_conta(
     Ok(Json(MensagemResposta {
         mensagem: "Conta removida".to_string(),
     }))
+}
+#[derive(Deserialize)]
+pub struct LoginRequest {
+    // Pode vir o e-mail ou o telefone aqui (ou use campos separados se preferir)
+    pub identificador: String,
+    pub senha: String,
+}
+
+#[derive(FromRow)]
+struct UsuarioComSenha {
+    id: i64,
+    nome: String,
+    email: Option<String>,
+    telefone: Option<String>,
+    cidade: Option<String>,
+    bio: Option<String>,
+    avatar: Option<String>,
+    atualizado_em: Option<String>,
+    senha_hash: String,
+}
+
+#[derive(Serialize)]
+pub struct PerfilUsuario {
+    pub id: i64,
+    pub nome: String,
+    pub email: Option<String>,
+    pub telefone: Option<String>,
+    pub cidade: Option<String>,
+    pub bio: Option<String>,
+    pub avatar: Option<String>,
+    pub atualizado_em: Option<String>,
+}
+
+impl From<UsuarioComSenha> for PerfilUsuario {
+    fn from(u: UsuarioComSenha) -> Self {
+        Self {
+            id: u.id,
+            nome: u.nome,
+            email: u.email,
+            telefone: u.telefone,
+            cidade: u.cidade,
+            bio: u.bio,
+            avatar: u.avatar,
+            atualizado_em: u.atualizado_em,
+        }
+    }
+}
+
+pub async fn autenticar_login(
+    State(pool): State<PgPool>,
+    Json(payload): Json<LoginRequest>,
+) -> impl IntoResponse {
+    let identificador = payload.identificador.trim();
+
+    let usuario = sqlx::query_as::<_, UsuarioComSenha>(
+        r#"
+        SELECT id, nome, email, telefone, cidade, bio, avatar, atualizado_em, senha_hash
+        FROM perfil
+        WHERE email = $1 OR telefone = $1
+        LIMIT 1
+        "#,
+    )
+    .bind(identificador)
+    .fetch_optional(&pool)
+    .await;
+
+    let usuario = match usuario {
+        Ok(Some(u)) => u,
+        Ok(None) => {
+            return (
+                StatusCode::UNAUTHORIZED,
+                Json(serde_json::json!({ "erro": "Usuário ou senha inválidos" })),
+            )
+                .into_response();
+        }
+        Err(_) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "erro": "Erro ao consultar o banco" })),
+            )
+                .into_response();
+        }
+    };
+
+    let senha_valida = verificar_senha(&payload.senha, &usuario.senha_hash);
+    if !senha_valida {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(serde_json::json!({ "erro": "Usuário ou senha inválidos" })),
+        )
+            .into_response();
+    }
+
+    // Converte para PerfilUsuario (sem expor senha_hash na resposta)
+    let perfil: PerfilUsuario = usuario.into();
+    (StatusCode::OK, Json(perfil)).into_response()
+}
+
+fn verificar_senha(senha_digitada: &str, hash_salvo: &str) -> bool {
+    let Ok(parsed_hash) = PasswordHash::new(hash_salvo) else {
+        return false;
+    };
+    Argon2::default()
+        .verify_password(senha_digitada.as_bytes(), &parsed_hash)
+        .is_ok()
 }

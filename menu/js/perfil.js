@@ -11,13 +11,31 @@ function trocarAba(nomeAba, botaoClicado) {
   document.getElementById(`aba-${nomeAba}`).classList.add('active');
   botaoClicado.classList.add('active');
 }
+async function loginEBuscarPerfil(usuario, senha) {
+  const res = await fetch('/api/login', { // ou '/api/perfil', conforme sua rota no back-end
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ usuario, senha }),
+  });
+
+  if (!res.ok) {
+    throw new Error('Usuário ou senha inválidos');
+  }
+
+  const dados = await res.json();
+  return dados;
+}
+
 
 // ================= 2. CARREGAR E SALVAR PERFIL =================
 async function carregarDadosUsuario() {
   try {
-    const res = await fetch('/api/perfil');
-    if (!res.ok) throw new Error('Não autenticado');
-    const user = await res.json();
+    /*
+     parte da api talvez mudar o metodo ou enviar um cabeçalho com um hash de método de conexão entre um número gerado pelo backend, a soma dele com a senha e o token e criptografado.
+    */
+    const user = loginEBuscarPerfil(usuario, senha);
 
     document.getElementById('displayNome').textContent = user.nome || 'Usuário';
     document.getElementById('displayEmail').textContent = user.email || '';
