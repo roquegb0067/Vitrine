@@ -3,14 +3,8 @@ use axum::{
     http::StatusCode,
     Json,
     response::IntoResponse,
-    Json,
 };
 use argon2::{Argon2, PasswordHash, PasswordVerifier};
-use axum::{
-    extract::State,
-    http::StatusCode,
-    
-};
 use serde::{Deserialize, Serialize};
 use sqlx::{FromRow, Pool, Sqlite, SqlitePool, PgPool};
 
