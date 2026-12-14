@@ -83,7 +83,7 @@ pub async fn obter_perfil(
     State(pool): State<Pool<Sqlite>>,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
     if usuario_autenticado == false{
-    erro = "usuario nãoautenticado.";
+    let erro = "usuario nãoautenticado.";
         return erro
     }
     let perfil = sqlx::query_as::<_, PerfilUsuario>(
@@ -111,7 +111,7 @@ pub async fn atualizar_perfil(
     Json(payload): Json<AtualizarPerfilPayload>,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
     if usuario_autenticado == false{
-    erro = "usuario nãoautenticado.";
+    let erro = "usuario nãoautenticado.";
         return erro
     }
     sqlx::query(
@@ -149,7 +149,7 @@ pub async fn upload_avatar(
     mut multipart: Multipart,
 ) -> Result<Json<PerfilUsuario>, (StatusCode, String)> {
     if usuario_autenticado == false{
-    erro = "usuario nãoautenticado.";
+    let erro = "usuario nãoautenticado.";
         return erro
     }
     let mut avatar_salvo: Option<String> = None;
@@ -223,7 +223,7 @@ pub async fn deletar_produto(
     Path(id): Path<i64>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
     if usuario_autenticado == false{
-    erro = "usuario nãoautenticado.";
+    let erro = "usuario nãoautenticado.";
         return erro
     }
     let imagem_nome: Option<String> = sqlx::query_scalar("SELECT imagem_nome FROM produtos WHERE id = ?")
@@ -257,7 +257,7 @@ pub async fn alterar_senha(
     Json(_payload): Json<AlterarSenhaPayload>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
     if usuario_autenticado == false{
-    erro = "usuario nãoautenticado.";
+    let erro = "usuario nãoautenticado.";
         return erro
     }
     Ok(Json(MensagemResposta {
@@ -277,7 +277,7 @@ pub async fn excluir_conta(
     State(pool): State<Pool<Sqlite>>,
 ) -> Result<Json<MensagemResposta>, (StatusCode, String)> {
     if usuario_autenticado == false{
-    erro = "usuario nãoautenticado.";
+    let erro = "usuario nãoautenticado.";
         return erro
     }
     sqlx::query("DELETE FROM perfil WHERE id = 1")
