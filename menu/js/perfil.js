@@ -1,3 +1,13 @@
+const TOKEN_KEY = 'vitrine_auth_token';
+
+function getAuthHeaders(extra = {}) {
+  const token = sessionStorage.getItem(TOKEN_KEY);
+  return {
+    ...extra,
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   carregarDadosUsuario();
   carregarMeusProdutos();
@@ -11,13 +21,13 @@ function trocarAba(nomeAba, botaoClicado) {
   document.getElementById(`aba-${nomeAba}`).classList.add('active');
   botaoClicado.classList.add('active');
 }
-async function loginEBuscarPerfil(usuario, senha) {
-  const res = await fetch('/api/login', { // ou '/api/perfil', conforme sua rota no back-end
+
+// Chame isso no submit do formulário de login
+async function loginEBuscarPerfil(identificador, senha) {
+  const res = await fetch('/api/login', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ usuario, senha }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identificador, senha }),
   });
 
   if (!res.ok) {
@@ -25,21 +35,34 @@ async function loginEBuscarPerfil(usuario, senha) {
   }
 
   const dados = await res.json();
-  return dados;
+  // Se o Rust retornar { token, perfil } ou só o perfil, adapte aqui:
+  if (dados.token) {
+    sessionStorage.setItem(TOKEN_KEY, dados.token);
+  }
+  return dados.perfil ?? dados;
 }
-
 
 // ================= 2. CARREGAR E SALVAR PERFIL =================
 async function carregarDadosUsuario() {
   try {
-    /*
-     parte da api talvez mudar o metodo ou enviar um cabeçalho com um hash de método de conexão entre um número gerado pelo backend, a soma dele com a senha e o token e criptografado.
-    */
-    const user = loginEBuscarPerfil(usuario, senha);
+    const res = await fetch('/api/perfil', {
+      headers: getAuthHeaders(),
+    });
+
+    if (res.status === 401) {
+      document.getElementById('displayNome').textContent = 'Visitante';
+      return;
+    }
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    const user = await res.json();
 
     document.getElementById('displayNome').textContent = user.nome || 'Usuário';
     document.getElementById('displayEmail').textContent = user.email || '';
-    
+
     document.getElementById('inputNome').value = user.nome || '';
     document.getElementById('inputEmail').value = user.email || '';
     document.getElementById('inputTelefone').value = user.telefone || '';
@@ -50,7 +73,7 @@ async function carregarDadosUsuario() {
       document.getElementById('avatarPreview').src = `/static/imagens/${user.avatar}`;
     }
   } catch (err) {
-    console.warn('Usando dados de exemplo (API /api/perfil ainda não conectada):', err);
+    console.warn('Falha ao carregar perfil:', err);
     document.getElementById('displayNome').textContent = 'Visitante';
   }
 }
@@ -58,21 +81,23 @@ async function carregarDadosUsuario() {
 async function salvarDadosPerfil(event) {
   event.preventDefault();
   const feedback = document.getElementById('msgFeedback');
-  const formData = new FormData(event.target);
-  const dados = Object.fromEntries(formData.entries());
+  const dados = Object.fromEntries(new FormData(event.target).entries());
 
   try {
     const res = await fetch('/api/perfil', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dados)
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(dados),
     });
 
     if (res.ok) {
-      document.getElementById('displayNome').textContent = dados.nome;
-      document.getElementById('displayEmail').textContent = dados.email;
+      const user = await res.json();
+      document.getElementById('displayNome').textContent = user.nome;
+      document.getElementById('displayEmail').textContent = user.email;
       feedback.textContent = '✓ Dados salvos com sucesso!';
-      setTimeout(() => feedback.textContent = '', 3000);
+      setTimeout(() => (feedback.textContent = ''), 3000);
+    } else if (res.status === 401) {
+      alert('Faça login para atualizar o perfil.');
     } else {
       alert('Erro ao atualizar perfil.');
     }
@@ -91,18 +116,21 @@ function previewFoto(event) {
   };
   reader.readAsDataURL(file);
 
-  // Envia a nova foto para o backend
   const formData = new FormData();
   formData.append('avatar', file);
-  fetch('/api/perfil/avatar', { method: 'POST', body: formData })
-    .catch(err => console.error('Erro ao enviar avatar:', err));
+
+  fetch('/api/perfil/avatar', {
+    method: 'POST',
+    headers: getAuthHeaders(),
+    body: formData,
+  }).catch(err => console.error('Erro ao enviar avatar:', err));
 }
 
 // ================= 3. MEUS PRODUTOS =================
 async function carregarMeusProdutos() {
   const container = document.getElementById('listaMeusProdutos');
   try {
-    const res = await fetch('/api/produtos'); // Ou /api/meus-produtos
+    const res = await fetch('/api/produtos', { headers: getAuthHeaders() });
     const produtos = await res.json();
 
     document.getElementById('statProdutos').textContent = produtos.length;
@@ -141,8 +169,12 @@ async function deletarProduto(id) {
   if (!confirm('Tem certeza que deseja excluir este produto?')) return;
 
   try {
-    const res = await fetch(`/api/produtos/${id}`, { method: 'DELETE' });
+    const res = await fetch(`/api/produtos/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
     if (res.ok) carregarMeusProdutos();
+    else if (res.status === 401) alert('Não autenticado.');
   } catch (err) {
     console.error('Erro ao excluir produto:', err);
   }
@@ -156,12 +188,14 @@ async function alterarSenha(event) {
   try {
     const res = await fetch('/api/perfil/senha', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dados)
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(dados),
     });
     if (res.ok) {
       alert('Senha atualizada com sucesso!');
       event.target.reset();
+    } else if (res.status === 401) {
+      alert('Faça login novamente.');
     } else {
       alert('Senha atual incorreta.');
     }
@@ -171,16 +205,5 @@ async function alterarSenha(event) {
 }
 
 function fazerLogout() {
-  // Limpa sessão/token e redireciona para login ou home
-  fetch('/api/logout', { method: 'POST' }).finally(() => {
-    window.location.href = '/';
-  });
-}
-
-function excluirConta() {
-  if (confirm('ATENÇÃO: Isso apagará sua conta permanentemente. Continuar?')) {
-    fetch('/api/perfil', { method: 'DELETE' }).finally(() => {
-      window.location.href = '/';
-    });
-  }
-}
+  fetch('/api/logout', { method: 'POST', headers: getAuthHeaders() }).finally(() => {
+    sessionStorage
