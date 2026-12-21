@@ -206,4 +206,16 @@ async function alterarSenha(event) {
 
 function fazerLogout() {
   fetch('/api/logout', { method: 'POST', headers: getAuthHeaders() }).finally(() => {
-    sessionStorage
+    sessionStorage.removeItem(TOKEN_KEY);
+    window.location.href = '/';
+  });
+}
+
+function excluirConta() {
+  if (confirm('ATENÇÃO: Isso apagará sua conta permanentemente. Continuar?')) {
+    fetch('/api/perfil', { method: 'DELETE', headers: getAuthHeaders() }).finally(() => {
+      sessionStorage.removeItem(TOKEN_KEY);
+      window.location.href = '/';
+    });
+  }
+}
